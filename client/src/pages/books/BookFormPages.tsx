@@ -14,7 +14,7 @@ export function NewBook() {
 
   return (
     <>
-      <PageHeader title="Add book" />
+      <PageHeader title="Add book" back={{ to: "/books", label: "All books" }} />
       <BookForm
         initial={emptyBook}
         categories={categories.data ?? []}
@@ -38,7 +38,7 @@ export function EditBook() {
 
   return (
     <>
-      <PageHeader title="Edit book" />
+      <PageHeader title="Edit book" back={{ to: `/books/${id}`, label: "Book details" }} />
       <AsyncContent {...result}>
         {(book) => (
           <BookForm

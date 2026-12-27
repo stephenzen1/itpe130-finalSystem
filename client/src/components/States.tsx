@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export function LoadingState() {
   return (
-    <div className="state" role="status">
+    <div className="state state-loading" role="status">
       Loading…
     </div>
   );

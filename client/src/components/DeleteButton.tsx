@@ -6,9 +6,10 @@ interface DeleteButtonProps {
   itemName: string;
   onDelete: () => Promise<void>;
   onDeleted: () => void; // refresh the list or leave the page
+  quiet?: boolean; // link style, for table rows
 }
 
-export default function DeleteButton({ itemName, onDelete, onDeleted }: DeleteButtonProps) {
+export default function DeleteButton({ itemName, onDelete, onDeleted, quiet }: DeleteButtonProps) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -32,7 +33,7 @@ export default function DeleteButton({ itemName, onDelete, onDeleted }: DeleteBu
     <>
       <button
         type="button"
-        className="button button-danger"
+        className={quiet ? "button button-quiet button-danger" : "button button-danger"}
         onClick={() => {
           setError("");
           setOpen(true);
@@ -42,8 +43,8 @@ export default function DeleteButton({ itemName, onDelete, onDeleted }: DeleteBu
       </button>
       {open && (
         <ConfirmDialog
-          title="Confirm delete"
-          message={`Delete ${itemName}? This cannot be undone.`}
+          title={`Delete ${itemName}?`}
+          message="This cannot be undone."
           confirmLabel="Delete"
           busy={busy}
           error={error}

@@ -25,16 +25,16 @@ export default function MemberForm(props: MemberFormProps) {
   );
 
   return (
-    <form className="card form" onSubmit={handleSubmit} noValidate>
+    <form className="form" onSubmit={handleSubmit} noValidate>
       {formError && (
         <p className="alert" role="alert">
           {formError}
         </p>
       )}
-      <FormField label="Name" error={errors.name}>
+      <FormField label="Name" error={errors.name} wide>
         <input value={values.name} onChange={(e) => setValue("name", e.target.value)} />
       </FormField>
-      <FormField label="Email" error={errors.email}>
+      <FormField label="Email" error={errors.email} wide>
         <input type="email" value={values.email} onChange={(e) => setValue("email", e.target.value)} />
       </FormField>
       <FormField label="Student ID" error={errors.studentId}>

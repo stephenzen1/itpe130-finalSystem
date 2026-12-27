@@ -20,7 +20,10 @@ export function NewBorrow() {
 
   return (
     <>
-      <PageHeader title="New borrow record" />
+      <PageHeader
+        title="New borrow record"
+        back={{ to: "/borrow-records", label: "All borrow records" }}
+      />
       <AsyncContent {...result}>
         {({ books, members }) =>
           books.length === 0 || members.length === 0 ? (
@@ -64,7 +67,10 @@ export function EditBorrow() {
 
   return (
     <>
-      <PageHeader title="Edit borrow record" />
+      <PageHeader
+        title="Edit borrow record"
+        back={{ to: `/borrow-records/${id}`, label: `Borrow record #${id}` }}
+      />
       <AsyncContent {...result}>
         {({ record, books, members }) => (
           <BorrowForm

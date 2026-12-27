@@ -6,23 +6,29 @@ interface PaginationProps {
 }
 
 export default function Pagination({ pagination, onChange }: PaginationProps) {
-  const { page, total, totalPages } = pagination;
+  const { page, limit, total, totalPages } = pagination;
+  if (total === 0) return null;
+
+  const first = (page - 1) * limit + 1;
+  const last = Math.min(page * limit, total);
   return (
     <div className="pagination">
-      <button type="button" className="button" disabled={page <= 1} onClick={() => onChange(page - 1)}>
-        Previous
-      </button>
-      <span>
-        Page {page} of {Math.max(totalPages, 1)} ({total} total)
-      </span>
-      <button
-        type="button"
-        className="button"
-        disabled={page >= totalPages}
-        onClick={() => onChange(page + 1)}
-      >
-        Next
-      </button>
+      <span>{first > total ? `${total} in total` : `Showing ${first} to ${last} of ${total}`}</span>
+      {(totalPages > 1 || page > 1) && (
+        <div className="actions">
+          <button type="button" className="button" disabled={page <= 1} onClick={() => onChange(page - 1)}>
+            Previous
+          </button>
+          <button
+            type="button"
+            className="button"
+            disabled={page >= totalPages}
+            onClick={() => onChange(page + 1)}
+          >
+            Next
+          </button>
+        </div>
+      )}
     </div>
   );
 }

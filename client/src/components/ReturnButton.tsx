@@ -5,9 +5,10 @@ import { errorMessage } from "../utils/format";
 interface ReturnButtonProps {
   recordId: number;
   onReturned: () => void;
+  quiet?: boolean; // link style, for table rows
 }
 
-export default function ReturnButton({ recordId, onReturned }: ReturnButtonProps) {
+export default function ReturnButton({ recordId, onReturned, quiet }: ReturnButtonProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -25,7 +26,7 @@ export default function ReturnButton({ recordId, onReturned }: ReturnButtonProps
 
   return (
     <>
-      <button type="button" className="button button-primary" onClick={markReturned} disabled={busy}>
+      <button type="button" className={quiet ? "button button-quiet" : "button button-primary"} onClick={markReturned} disabled={busy}>
         {busy ? "Saving…" : "Mark returned"}
       </button>
       {error && (

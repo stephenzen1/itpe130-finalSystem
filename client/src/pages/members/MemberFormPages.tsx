@@ -13,7 +13,7 @@ export function NewMember() {
 
   return (
     <>
-      <PageHeader title="Add member" />
+      <PageHeader title="Add member" back={{ to: "/members", label: "All members" }} />
       <MemberForm
         initial={emptyMember}
         submitLabel="Create member"
@@ -35,7 +35,11 @@ export function EditMember() {
 
   return (
     <>
-      <PageHeader title="Edit member" />
+      {/* The name is not known until the member has loaded. */}
+      <PageHeader
+        title="Edit member"
+        back={{ to: `/members/${id}`, label: result.data?.name ?? "Member" }}
+      />
       <AsyncContent {...result}>
         {(member) => (
           <MemberForm

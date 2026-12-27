@@ -6,7 +6,7 @@ export default function NotFound() {
     <>
       <PageHeader title="Page not found" />
       <p>
-        There is nothing at this address. <Link to="/">Go to the dashboard</Link>.
+        This address does not match any page. <Link to="/">Go to the dashboard</Link>.
       </p>
     </>
   );

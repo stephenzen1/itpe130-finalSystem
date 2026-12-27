@@ -28,22 +28,19 @@ export default function BookForm(props: BookFormProps) {
   );
 
   return (
-    <form className="card form" onSubmit={handleSubmit} noValidate>
+    <form className="form" onSubmit={handleSubmit} noValidate>
       {formError && (
         <p className="alert" role="alert">
           {formError}
         </p>
       )}
-      <FormField label="Title" error={errors.title}>
+      <FormField label="Title" wide error={errors.title}>
         <input value={values.title} onChange={(e) => setValue("title", e.target.value)} />
       </FormField>
       <FormField label="Author" error={errors.author}>
         <input value={values.author} onChange={(e) => setValue("author", e.target.value)} />
       </FormField>
-      <FormField label="ISBN" error={errors.isbn}>
-        <input value={values.isbn} onChange={(e) => setValue("isbn", e.target.value)} />
-      </FormField>
-      <FormField label="Category" error={errors.category}>
+      <FormField label="Category" hint="Pick one or type a new one." error={errors.category}>
         <input
           list="categories"
           value={values.category}
@@ -55,6 +52,9 @@ export default function BookForm(props: BookFormProps) {
           <option key={name} value={name} />
         ))}
       </datalist>
+      <FormField label="ISBN" hint="10 or 13 digits. Hyphens are fine." error={errors.isbn}>
+        <input value={values.isbn} onChange={(e) => setValue("isbn", e.target.value)} />
+      </FormField>
       <FormField label="Total copies" error={errors.totalCopies}>
         <input
           type="number"

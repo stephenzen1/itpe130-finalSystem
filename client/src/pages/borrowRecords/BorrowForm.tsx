@@ -28,13 +28,13 @@ export default function BorrowForm(props: BorrowFormProps) {
   );
 
   return (
-    <form className="card form" onSubmit={handleSubmit} noValidate>
+    <form className="form" onSubmit={handleSubmit} noValidate>
       {formError && (
         <p className="alert" role="alert">
           {formError}
         </p>
       )}
-      <FormField label="Book" error={errors.bookId}>
+      <FormField label="Book" error={errors.bookId} wide>
         <select value={values.bookId} onChange={(e) => setValue("bookId", e.target.value)}>
           <option value="">Select a book</option>
           {props.books.map((book) => (
@@ -44,7 +44,7 @@ export default function BorrowForm(props: BorrowFormProps) {
           ))}
         </select>
       </FormField>
-      <FormField label="Member" error={errors.memberId}>
+      <FormField label="Member" error={errors.memberId} wide>
         <select value={values.memberId} onChange={(e) => setValue("memberId", e.target.value)}>
           <option value="">Select a member</option>
           {props.members.map((member) => (

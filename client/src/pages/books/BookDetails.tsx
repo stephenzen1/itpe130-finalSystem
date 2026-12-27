@@ -2,10 +2,12 @@ import { useCallback } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { booksApi, borrowRecordsApi } from "../../api";
 import BorrowRecordTable from "../../components/BorrowRecordTable";
+import Copies from "../../components/Copies";
 import DeleteButton from "../../components/DeleteButton";
 import PageHeader from "../../components/PageHeader";
 import { AsyncContent, EmptyState } from "../../components/States";
 import { useFetch } from "../../hooks/useFetch";
+import { formatDate } from "../../utils/format";
 
 export default function BookDetails() {
   const { id = "" } = useParams();
@@ -22,7 +24,11 @@ export default function BookDetails() {
     <AsyncContent {...result}>
       {({ book, records }) => (
         <>
-          <PageHeader title={book.title}>
+          <PageHeader
+            title={book.title}
+            meta={`by ${book.author}`}
+            back={{ to: "/books", label: "All books" }}
+          >
             <Link to={`/books/${book.id}/edit`} className="button">
               Edit
             </Link>
@@ -33,34 +39,42 @@ export default function BookDetails() {
             />
           </PageHeader>
 
-          <dl className="card details">
-            <dt>Author</dt>
-            <dd>{book.author}</dd>
-            <dt>ISBN</dt>
-            <dd>{book.isbn}</dd>
-            <dt>Category</dt>
-            <dd>{book.category}</dd>
-            <dt>Total copies</dt>
-            <dd>{book.totalCopies}</dd>
-            <dt>Available copies</dt>
-            <dd>{book.availableCopies}</dd>
-            <dt>Added</dt>
-            <dd>{book.createdAt.slice(0, 10)}</dd>
+          <dl className="facts">
+            <div>
+              <dt>Available</dt>
+              <dd>
+                <Copies available={book.availableCopies} total={book.totalCopies} />
+              </dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>{book.category}</dd>
+            </div>
+            <div>
+              <dt>ISBN</dt>
+              <dd>{book.isbn}</dd>
+            </div>
+            <div>
+              <dt>Added</dt>
+              <dd>{formatDate(book.createdAt)}</dd>
+            </div>
           </dl>
 
-          <div className="section-header">
-            <h2>Borrow history</h2>
-            {book.availableCopies > 0 && (
-              <Link to={`/borrow-records/new?bookId=${book.id}`} className="button">
-                Lend this book
-              </Link>
+          <section className="section">
+            <div className="section-header">
+              <h2>Borrow history</h2>
+              {book.availableCopies > 0 && (
+                <Link to={`/borrow-records/new?bookId=${book.id}`} className="button">
+                  Lend this book
+                </Link>
+              )}
+            </div>
+            {records.length === 0 ? (
+              <EmptyState>This book has not been borrowed yet.</EmptyState>
+            ) : (
+              <BorrowRecordTable records={records} onChanged={result.reload} hide="book" />
             )}
-          </div>
-          {records.length === 0 ? (
-            <EmptyState>This book has not been borrowed yet.</EmptyState>
-          ) : (
-            <BorrowRecordTable records={records} onChanged={result.reload} />
-          )}
+          </section>
         </>
       )}
     </AsyncContent>

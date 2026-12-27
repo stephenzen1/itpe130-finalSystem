@@ -22,7 +22,7 @@ export default function BorrowList() {
 
   return (
     <>
-      <PageHeader title="Borrow Records">
+      <PageHeader title="Borrow records">
         <Link to="/borrow-records/new" className="button button-primary">
           New borrow record
         </Link>
@@ -50,7 +50,11 @@ export default function BorrowList() {
         {({ data, pagination }) => (
           <>
             {data.length === 0 ? (
-              <EmptyState>No borrow records found.</EmptyState>
+              <EmptyState>
+                {search || status
+                  ? "No borrow records match your search or filter."
+                  : "There are no borrow records yet."}
+              </EmptyState>
             ) : (
               <BorrowRecordTable records={data} onChanged={result.reload} />
             )}

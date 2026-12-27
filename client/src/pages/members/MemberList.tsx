@@ -23,19 +23,36 @@ export default function MemberList() {
     else result.reload();
   }
 
+  // An empty table can mean three things, so say which one it is.
+  function emptyMessage(total: number) {
+    if (total > 0) return "No members on this page.";
+    if (search) return `No members match "${search}".`;
+    return "No members yet. Add a member to start lending books.";
+  }
+
   const columns = (rowsOnPage: number): Column<Member>[] => [
-    { header: "Name", render: (m) => <Link to={`/members/${m.id}`}>{m.name}</Link> },
+    {
+      header: "Name",
+      render: (m) => (
+        <>
+          <Link to={`/members/${m.id}`} className="row-title">
+            {m.name}
+          </Link>
+          <span className="sub">{m.email}</span>
+        </>
+      ),
+    },
     { header: "Student ID", render: (m) => m.studentId },
-    { header: "Email", render: (m) => m.email },
-    { header: "Phone", render: (m) => m.phone ?? "—" },
+    { header: "Phone", render: (m) => m.phone ?? "None" },
     {
       header: "Actions",
       render: (m) => (
         <div className="actions">
-          <Link to={`/members/${m.id}/edit`} className="button">
+          <Link to={`/members/${m.id}/edit`} className="button button-quiet">
             Edit
           </Link>
           <DeleteButton
+            quiet
             itemName={`the member "${m.name}"`}
             onDelete={() => membersApi.remove(m.id)}
             onDeleted={() => afterDelete(rowsOnPage)}
@@ -65,7 +82,7 @@ export default function MemberList() {
         {({ data, pagination }) => (
           <>
             {data.length === 0 ? (
-              <EmptyState>No members found.</EmptyState>
+              <EmptyState>{emptyMessage(pagination.total)}</EmptyState>
             ) : (
               <DataTable columns={columns(data.length)} rows={data} />
             )}

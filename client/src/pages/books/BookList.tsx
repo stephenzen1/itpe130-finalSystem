@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { Link } from "react-router";
 import { booksApi } from "../../api";
+import Copies from "../../components/Copies";
 import DataTable, { type Column } from "../../components/DataTable";
 import DeleteButton from "../../components/DeleteButton";
 import PageHeader from "../../components/PageHeader";
@@ -30,23 +31,42 @@ export default function BookList() {
     else result.reload();
   }
 
+  // An empty list means different things with and without a filter.
+  const emptyText =
+    search || category
+      ? "No books match your search. Try another word or category."
+      : "No books yet. Use Add book to enter the first one.";
+
   const columns = (rowsOnPage: number): Column<Book>[] => [
-    { header: "Title", render: (b) => <Link to={`/books/${b.id}`}>{b.title}</Link> },
-    { header: "Author", render: (b) => b.author },
-    { header: "ISBN", render: (b) => b.isbn },
+    {
+      header: "Title",
+      render: (b) => (
+        <>
+          <Link to={`/books/${b.id}`} className="row-title">
+            {b.title}
+          </Link>
+          <span className="sub">{b.author}</span>
+        </>
+      ),
+    },
+    { header: "ISBN", render: (b) => <span className="nowrap">{b.isbn}</span> },
     { header: "Category", render: (b) => b.category },
-    { header: "Available", render: (b) => `${b.availableCopies} of ${b.totalCopies}` },
+    {
+      header: "Available",
+      render: (b) => <Copies available={b.availableCopies} total={b.totalCopies} />,
+    },
     {
       header: "Actions",
       render: (b) => (
         <div className="actions">
-          <Link to={`/books/${b.id}/edit`} className="button">
+          <Link to={`/books/${b.id}/edit`} className="button button-quiet">
             Edit
           </Link>
           <DeleteButton
             itemName={`the book "${b.title}"`}
             onDelete={() => booksApi.remove(b.id)}
             onDeleted={() => afterDelete(rowsOnPage)}
+            quiet
           />
         </div>
       ),
@@ -85,7 +105,7 @@ export default function BookList() {
         {({ data, pagination }) => (
           <>
             {data.length === 0 ? (
-              <EmptyState>No books found.</EmptyState>
+              <EmptyState>{emptyText}</EmptyState>
             ) : (
               <DataTable columns={columns(data.length)} rows={data} />
             )}
