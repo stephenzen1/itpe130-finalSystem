@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library Borrowing System - Presentation</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1d2733; background: #777; }
+  section { width: 13.333in; height: 7.5in; background: #fff; padding: .45in .6in; position: relative; overflow: hidden; page-break-after: always; margin: 0 auto 12px; }
+  @media print { body { background: #fff; } section { margin: 0; } section:last-of-type { page-break-after: auto; } }
+  h1 { font-size: 48pt; color: #1f3a5f; }
+  h2 { font-size: 30pt; color: #1f3a5f; border-bottom: 4px solid #d97706; padding-bottom: 6px; margin-bottom: .25in; }
+  h3 { font-size: 18pt; color: #1f3a5f; margin-bottom: 6px; }
+  p, li { font-size: 17pt; line-height: 1.4; }
+  ul, ol { padding-left: .3in; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #b8c2cf; padding: 4px 9px; font-size: 13.5pt; text-align: left; vertical-align: top; }
+  th { background: #1f3a5f; color: #fff; }
+  code { font-family: Consolas, monospace; font-size: .95em; }
+  .cols { display: flex; gap: .4in; }
+  .cols > div { flex: 1; }
+  .foot { position: absolute; left: .6in; right: .6in; bottom: .2in; display: flex; justify-content: space-between; font-size: 11pt; color: #6b7785; }
+  .box { border: 2px solid #1f3a5f; border-radius: 10px; padding: 14px; background: #f3f6fa; }
+  .box li, .box p { font-size: 14pt; }
+  .arrow { flex: 0 0 1.45in !important; text-align: center; align-self: center; font-size: 13pt; }
+  .arrow b { display: block; font-size: 26pt; color: #d97706; line-height: 1.1; }
+  .note { margin-top: .2in; font-size: 13pt; color: #6b7785; }
+</style>
+</head>
+<body>
+
+<section>
+  <div style="margin-top:.9in">
+    <p>ITPE 130 - Integrative Programming and Technologies 2 &middot; Final Project</p>
+    <h1>Library Borrowing System</h1>
+    <p style="margin:.15in 0 .5in">A full-stack web app for tracking books, members and loans</p>
+    <p><b>Group No.:</b> [Group No.] &nbsp;&nbsp;&nbsp; <b>Year &amp; Section:</b> [Year &amp; Section]</p>
+  </div>
+  <table style="margin-top:.35in">
+    <tr><th>Member</th><th>Role</th></tr>
+    <tr><td>Stephen</td><td>Leader, full-stack: database, books and borrow record API, dashboard and book pages</td></tr>
+    <tr><td>Jericho Angelo</td><td>Full-stack: members API, validation and errors, API module, member and borrow record pages</td></tr>
+  </table>
+  <div class="foot"><span>Speaker: Stephen &middot; 0:20</span><span>1 / 10</span></div>
+</section>
+
+<section>
+  <h2>Problem &amp; users</h2>
+  <div class="cols">
+    <div>
+      <h3>The problem</h3>
+      <p>Small libraries often record loans in a paper logbook or a spreadsheet:</p>
+      <ul>
+        <li>Hard to tell if a copy is still available</li>
+        <li>Overdue books are easy to miss</li>
+        <li>Duplicate and mistyped entries</li>
+        <li>Searching old pages is slow</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Who experiences it</h3>
+      <ul>
+        <li><b>Librarians and assistants</b> (main users), who record every loan and return</li>
+        <li><b>Students and members</b>, who need accurate availability and records</li>
+      </ul>
+      <h3 style="margin-top:.3in">Why the system is needed</h3>
+      <p>One shared, validated database that answers "who has this book, and when is it due?" in seconds.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Speaker: Stephen &middot; 0:30</span><span>2 / 10</span></div>
+</section>
+
+<section>
+  <h2>Objectives &amp; scope</h2>
+  <h3>Objectives</h3>
+  <ul>
+    <li>Keep accurate records of books, members and loans</li>
+    <li>Show available copies and overdue loans automatically</li>
+    <li>Reject invalid data with clear messages</li>
+  </ul>
+  <div class="cols" style="margin-top:.3in">
+    <div class="box">
+      <h3>The system does</h3>
+      <ul>
+        <li>Full create, view, edit, delete for books, members, borrow records</li>
+        <li>Mark a loan as returned</li>
+        <li>Server-side search, filters, pagination</li>
+        <li>Dashboard totals</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>The system does not</h3>
+      <ul>
+        <li>Have logins or user roles</li>
+        <li>Compute fines or take payments</li>
+        <li>Handle reservations or send reminders</li>
+        <li>Run online: it runs on a laptop</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Speaker: Stephen &middot; 0:30</span><span>3 / 10</span></div>
+</section>
+
+<section>
+  <h2>System architecture</h2>
+  <div class="cols" style="gap:.1in;margin-top:.3in">
+    <div class="box">
+      <h3>React client</h3>
+      <p>Browser, port 5173</p>
+      <ul><li>Pages (React Router)</li><li>Forms and client validation</li><li>One API module (<code>src/api/</code>)</li></ul>
+    </div>
+    <div class="arrow">HTTP request<b>&rarr;</b>JSON<b>&larr;</b>status + JSON</div>
+    <div class="box">
+      <h3>Express REST API</h3>
+      <p>TypeScript, port 4000</p>
+      <ul><li>CORS and JSON parsing</li><li>Routers for each entity</li><li>Zod validation</li><li>Central error middleware</li></ul>
+    </div>
+    <div class="arrow">parameterized SQL<b>&rarr;</b>&nbsp;<b>&larr;</b>rows</div>
+    <div class="box">
+      <h3>PostgreSQL</h3>
+      <p>Port 5433</p>
+      <ul><li>books</li><li>members</li><li>borrow_records</li><li>Keys and constraints</li></ul>
+    </div>
+  </div>
+  <h3 style="margin-top:.4in">Example: creating a loan</h3>
+  <p>Click Save &rarr; client validation &rarr; <code>POST /api/borrow-records</code> &rarr; Zod &rarr; transaction: check book, member and copies &rarr; <code>INSERT</code> &rarr; <code>201</code> &rarr; page shows the new record</p>
+  <div class="foot"><span>Speaker: Stephen &middot; 0:45</span><span>4 / 10</span></div>
+</section>
+
+<section>
+  <h2>Database design</h2>
+  <img src="ERD.svg" alt="ERD: books 1 to many borrow_records, members 1 to many borrow_records" style="width:100%;display:block">
+  <ul style="margin-top:.2in">
+    <li>One book has many borrow records; one member has many borrow records</li>
+    <li>Unique: ISBN, email, student ID. A member cannot hold the same book twice at once</li>
+    <li>A book or member with borrow history cannot be deleted</li>
+  </ul>
+  <div class="foot"><span>Speaker: Stephen &middot; 0:45</span><span>5 / 10</span></div>
+</section>
+
+<section>
+  <h2>API design</h2>
+  <table>
+    <tr><th>Method</th><th>Endpoint (under /api)</th><th>Request body / query</th><th>Status codes</th></tr>
+    <tr><td>GET</td><td><code>/books</code></td><td>?search, category, page, limit</td><td>200, 400</td></tr>
+    <tr><td>GET</td><td><code>/books/:id</code></td><td>none</td><td>200, 400, 404</td></tr>
+    <tr><td>POST</td><td><code>/books</code></td><td>title, author, isbn, category, totalCopies</td><td>201, 400</td></tr>
+    <tr><td>PUT</td><td><code>/books/:id</code></td><td>same as POST</td><td>200, 400, 404</td></tr>
+    <tr><td>POST</td><td><code>/members</code></td><td>name, email, studentId, phone?</td><td>201, 400</td></tr>
+    <tr><td>PUT</td><td><code>/members/:id</code></td><td>same as POST</td><td>200, 400, 404</td></tr>
+    <tr><td>GET</td><td><code>/members/:id/borrow-records</code></td><td>none</td><td>200, 400, 404</td></tr>
+    <tr><td>GET</td><td><code>/borrow-records</code></td><td>?status, memberId, bookId, search, page, limit</td><td>200, 400</td></tr>
+    <tr><td>POST</td><td><code>/borrow-records</code></td><td>bookId, memberId, borrowDate, dueDate, returnDate?</td><td>201, 400</td></tr>
+    <tr><td>PUT</td><td><code>/borrow-records/:id</code></td><td>same as POST</td><td>200, 400, 404</td></tr>
+    <tr><td>PATCH</td><td><code>/borrow-records/:id/return</code></td><td>none</td><td>200, 400, 404</td></tr>
+    <tr><td>DELETE</td><td><code>/books/:id</code>, <code>/members/:id</code></td><td>none</td><td>204, 400, 404</td></tr>
+    <tr><td>DELETE</td><td><code>/borrow-records/:id</code></td><td>none</td><td>204, 400, 404</td></tr>
+  </table>
+  <p class="note">400 = invalid input or broken rule &middot; 404 = not found &middot; 500 = unexpected error (generic message). Errors: <code>{ error: { message, details? } }</code></p>
+  <div class="foot"><span>Speaker: Jericho Angelo &middot; 0:40</span><span>6 / 10</span></div>
+</section>
+
+<section>
+  <h2>Tech stack</h2>
+  <table>
+    <tr><th>Choice</th><th>Reason</th></tr>
+    <tr><td>TypeScript (client and server)</td><td>Catches type mistakes before running; one language</td></tr>
+    <tr><td>React + Vite</td><td>Reusable components; fast development server</td></tr>
+    <tr><td>React Router</td><td>A URL for every page: list, details, create, edit</td></tr>
+    <tr><td>fetch + plain CSS</td><td>Built into the browser; nothing extra to learn or install</td></tr>
+    <tr><td>Express 5</td><td>Small REST framework; passes async errors to the error middleware</td></tr>
+    <tr><td>Zod</td><td>Checks incoming data at run time and names the bad field</td></tr>
+    <tr><td>PostgreSQL + <code>pg</code></td><td>Related data with foreign keys; SQL we can read and explain</td></tr>
+    <tr><td>embedded-postgres</td><td>Runs PostgreSQL on a laptop without installing a database server</td></tr>
+    <tr><td>dotenv, cors</td><td>Settings outside the code; only our client may call from a browser</td></tr>
+    <tr><td>Git/GitHub, Postman</td><td>Version history; repeatable tests of every endpoint</td></tr>
+  </table>
+  <div class="foot"><span>Speaker: Jericho Angelo &middot; 0:35</span><span>7 / 10</span></div>
+</section>
+
+<section>
+  <h2>Live demonstration</h2>
+  <table>
+    <tr><th>#</th><th>Show</th><th style="width:1.3in">Speaker</th><th>Time</th></tr>
+    <tr><td>1</td><td>Dashboard. Add a book, view it, edit its total copies</td><td>Stephen</td><td>0:45</td></tr>
+    <tr><td>2</td><td>Add member with empty name and bad email (client messages), then student ID 2024-0001 (server message). Fix and save</td><td>Jericho Angelo</td><td>0:50</td></tr>
+    <tr><td>3</td><td>Related entity: lend the new book to the new member; view, edit the due date, mark returned</td><td>Jericho Angelo</td><td>0:50</td></tr>
+    <tr><td>4</td><td>Search books, filter by category, go to page 2; filter loans by Overdue</td><td>Stephen</td><td>0:35</td></tr>
+    <tr><td>5</td><td>Stop and restart the API, refresh: data is still there</td><td>Stephen</td><td>0:30</td></tr>
+    <tr><td>6</td><td>Edit the member and the book. Try deleting the member (blocked), then delete loan, member, book</td><td>Jericho Angelo</td><td>0:45</td></tr>
+    <tr><td>7</td><td>Postman: <code>GET /books/1</code> (200), <code>GET /books/999999</code> (404), <code>POST /books</code> with <code>{}</code> (400)</td><td>Stephen</td><td>0:35</td></tr>
+  </table>
+  <p class="note">Before starting: database, API and client running; <code>npm run seed</code> done; Postman open.</p>
+  <div class="foot"><span>Speakers: both &middot; 4:50</span><span>8 / 10</span></div>
+</section>
+
+<section>
+  <h2>Challenges &amp; solutions</h2>
+  <table>
+    <tr><th style="width:36%">Problem</th><th>Solution</th></tr>
+    <tr><td style="font-size:17pt;padding:14px">No database server was installed on the development laptop</td><td style="font-size:17pt;padding:14px">Used the <code>embedded-postgres</code> package: <code>npm run db</code> starts real PostgreSQL. Data is stored outside the OneDrive project folder so it is not synced</td></tr>
+    <tr><td style="font-size:17pt;padding:14px">Two requests could both lend the last copy of a book</td><td style="font-size:17pt;padding:14px">Check and insert inside one transaction that locks the book row (<code>SELECT ... FOR UPDATE</code>)</td></tr>
+    <tr><td style="font-size:17pt;padding:14px">Database dates could move by a day because of time zones</td><td style="font-size:17pt;padding:14px">Keep <code>DATE</code> values as <code>"YYYY-MM-DD"</code> text from the database to the form</td></tr>
+  </table>
+  <div class="foot"><span>Speaker: Jericho Angelo &middot; 0:35</span><span>9 / 10</span></div>
+</section>
+
+<section>
+  <h2>Conclusion &amp; future work</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Achieved</h3>
+      <ul>
+        <li>Full CRUD for three related entities</li>
+        <li>Typed REST API with validation and central error handling</li>
+        <li>Search, filters, pagination on the server</li>
+        <li>Responsive React client; data saved in PostgreSQL</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Next</h3>
+      <ul>
+        <li>Login with librarian and student roles</li>
+        <li>Fines for late returns</li>
+        <li>Reservations and due date reminders</li>
+        <li>Barcode scanning and online deployment</li>
+      </ul>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:28pt;margin-top:.8in;color:#1f3a5f">Thank you. Questions?</p>
+  <div class="foot"><span>Speaker: Jericho Angelo &middot; 0:25</span><span>10 / 10</span></div>
+</section>
+</body>
+</html>
