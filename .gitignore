@@ -1,0 +1,13 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# secrets (.env.example files are still committed)
+.env
+
+# unrelated older scratch files in the project root
+/library-system
+/node_modules
+/package.json
+/package-lock.json
+/tsconfig.json
